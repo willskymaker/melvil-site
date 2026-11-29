@@ -376,3 +376,7 @@ ul { list-style: none; }
   .waitlist-form { flex-direction: column; }
   .waitlist-form input[type="email"] { min-width: 100%; }
 }
+
+.form-status { margin-top: 0.75rem; min-height: 1.4em; font-weight: 600; }
+.form-status.ok { color: #1a7f37; }
+.form-status.err { color: #b42318; }

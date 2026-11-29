@@ -128,11 +128,12 @@
     <div class="container">
       <h2>Vuoi essere tra i primi a provarlo?</h2>
       <p>Lascia la tua email e ti avviseremo appena Melvil sar&agrave; pronto. Le prime biblioteche avranno accesso gratuito per 3 mesi.</p>
-      <form class="waitlist-form" action="https://formspree.io/f/PLACEHOLDER" method="POST">
+      <form class="waitlist-form" id="waitlist-form" action="https://formspree.io/f/mzerqylw" method="POST">
         <input type="email" name="email" placeholder="La tua email di lavoro" required>
         <input type="hidden" name="_subject" value="Nuova iscrizione waitlist Melvil">
         <button type="submit" class="btn btn-primary">Avvisami</button>
       </form>
+      <p class="form-status" id="waitlist-status" role="status" aria-live="polite"></p>
       <p class="form-note">Niente spam, solo l'avviso quando Melvil sar&agrave; pronto. Leggi la nostra <a href="privacy-policy.html">privacy policy</a>.</p>
     </div>
   </section>
@@ -163,6 +164,34 @@ function acceptCookies() {
   try { localStorage.setItem('melvil_cookie_ok', '1'); } catch(e) {}
   document.getElementById('cookie-banner').style.display = 'none';
 }
+(function(){
+  var form = document.getElementById('waitlist-form');
+  if (!form || !window.fetch) return;
+  var status = document.getElementById('waitlist-status');
+  var btn = form.querySelector('button[type="submit"]');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    status.className = 'form-status';
+    status.textContent = '';
+    btn.disabled = true;
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(function(r){
+      if (r.ok) {
+        form.reset();
+        status.className = 'form-status ok';
+        status.textContent = 'Grazie! Ti avviseremo appena Melvil sar\u00e0 pronto.';
+      } else {
+        throw new Error('http ' + r.status);
+      }
+    }).catch(function(){
+      status.className = 'form-status err';
+      status.textContent = 'Non siamo riusciti a salvare la tua email. Riprova o scrivici a info@melvil.it.';
+    }).then(function(){ btn.disabled = false; });
+  });
+})();
 </script>
 
 </body>
