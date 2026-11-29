@@ -172,7 +172,7 @@ function acceptCookies() {
   var btn = form.querySelector('button[type="submit"]');
   // Indirizzo dello script Google che copia l'iscrizione nel foglio della lista.
   // Vuoto = disattivato. Formspree resta la fonte principale.
-  var SHEET_ENDPOINT = '';
+  var SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxfrelIXpE5SUQRWz6XpQyNK7z3yMWeoriguvX6UuWw4VCXChzVGh9Rn0rVpFFaPF0Zpg/exec';
   form.addEventListener('submit', function(e){
     e.preventDefault();
     status.className = 'form-status';
