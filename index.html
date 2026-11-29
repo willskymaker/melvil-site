@@ -170,17 +170,30 @@ function acceptCookies() {
   if (!form || !window.fetch) return;
   var status = document.getElementById('waitlist-status');
   var btn = form.querySelector('button[type="submit"]');
+  // Indirizzo dello script Google che copia l'iscrizione nel foglio della lista.
+  // Vuoto = disattivato. Formspree resta la fonte principale.
+  var SHEET_ENDPOINT = '';
   form.addEventListener('submit', function(e){
     e.preventDefault();
     status.className = 'form-status';
     status.textContent = '';
     btn.disabled = true;
+    var data = new FormData(form);
     fetch(form.action, {
       method: 'POST',
-      body: new FormData(form),
+      body: data,
       headers: { 'Accept': 'application/json' }
     }).then(function(r){
       if (r.ok) {
+        if (SHEET_ENDPOINT) {
+          // Copia best effort: un errore qui non deve disturbare l'utente.
+          try {
+            fetch(SHEET_ENDPOINT, {
+              method: 'POST', mode: 'no-cors', keepalive: true,
+              body: new URLSearchParams(data)
+            }).catch(function(){});
+          } catch (err) {}
+        }
         form.reset();
         status.className = 'form-status ok';
         status.textContent = 'Grazie! Ti avviseremo appena Melvil sar\u00e0 pronto.';
