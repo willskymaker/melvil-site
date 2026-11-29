@@ -380,3 +380,6 @@ ul { list-style: none; }
 .form-status { margin-top: 0.75rem; min-height: 1.4em; font-weight: 600; }
 .form-status.ok { color: #1a7f37; }
 .form-status.err { color: #b42318; }
+
+/* Campo trappola anti-spam: fuori schermo, i visitatori non lo vedono. */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
